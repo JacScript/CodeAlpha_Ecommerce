@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopFlow — Premium E-Commerce</title>
+  <meta name="description" content="Discover curated products with an exceptional shopping experience." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-logo">Shop<span>Flow</span></div>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- =============================================
+     NAVBAR
+     ============================================= -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <button class="nav-logo" onclick="navigateTo('home')">Shop<span>Flow</span></button>
+
+      <div class="nav-search">
+        <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="nav-search-input" placeholder="Search products..." />
+      </div>
+
+      <div class="nav-actions">
+        <!-- Logged Out -->
+        <a href="/login" class="nav-btn auth-logged-out" onclick="event.preventDefault(); navigateTo('login')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Sign In
+        </a>
+        <a href="/signup" class="nav-btn primary auth-logged-out" onclick="event.preventDefault(); navigateTo('signup')">Sign Up</a>
+
+        <!-- Logged In -->
+        <button class="nav-btn auth-logged-in" onclick="navigateTo('orders')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/>
+          </svg>
+          <span class="user-name-display">Orders</span>
+        </button>
+        <button class="nav-btn auth-logged-in" onclick="logout()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Logout
+        </button>
+
+        <!-- Cart -->
+        <button class="nav-btn" onclick="openCart()" style="position:relative">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="nav-badge cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================
+     MAIN CONTENT
+     ============================================= -->
+<main>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <div id="view-home" class="view active">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">New Collection 2026</div>
+            <h1 class="hero-title">Curated for the <em>Discerning</em> Few</h1>
+            <p class="hero-sub">Discover premium products handpicked for quality, design, and lasting value. No noise — only the best.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('shop')">
+                Explore Shop
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <button class="btn btn-outline" onclick="navigateTo('shop')">View Categories</button>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="stat-num">8K+</div>
+                <div class="stat-label">Happy Customers</div>
+              </div>
+              <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Products</div>
+              </div>
+              <div>
+                <div class="stat-num">4.9</div>
+                <div class="stat-label">Avg. Rating</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-product-card">
+              <img id="hero-product-img" class="hero-product-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Featured Product">
+              <div class="hero-badge">FEATURED</div>
+              <div class="hero-product-info">
+                <div class="hero-product-name" id="hero-product-name">Premium Wireless Headphones</div>
+                <div class="hero-product-price" id="hero-product-price">$299.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section style="padding: 0 0 80px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured <span>Picks</span></h2>
+          <button class="btn btn-ghost" onclick="navigateTo('shop')">View All →</button>
+        </div>
+        <div class="products-grid" id="featured-products-grid">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SHOP VIEW ==================== -->
+  <div id="view-shop" class="view">
+    <div style="padding: 40px 0 80px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">All <span>Products</span></h2>
+          <select id="sort-select" class="filter-select">
+            <option value="newest">Sort: Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="filters-bar" id="category-filter-bar">
+          <button class="filter-chip active" onclick="filterByCategory('')">All</button>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- Loaded via JS -->
+        </div>
+        <div class="pagination" id="products-pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL VIEW ==================== -->
+  <div id="view-product-detail" class="view">
+    <div style="padding: 40px 0 80px;">
+      <div class="container">
+        <div id="product-detail-container">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDERS VIEW ==================== -->
+  <div id="view-orders" class="view">
+    <div style="padding: 40px 0 80px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My <span>Orders</span></h2>
+        </div>
+        <div class="orders-list" id="orders-list">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-login" class="view">
+    <div class="auth-split">
+
+      <!-- LEFT PANEL — branding -->
+      <div class="auth-left">
+        <div class="auth-left-inner">
+          <button class="auth-back-btn" onclick="navigateTo('home')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Back to store
+          </button>
+          <div class="auth-left-content">
+            <div class="auth-left-logo">Shop<span>Flow</span></div>
+            <h2 class="auth-left-headline">The&nbsp;future of&nbsp;<em>shopping</em> is&nbsp;here.</h2>
+            <p class="auth-left-sub">Premium products curated for those who value quality over quantity.</p>
+            <div class="auth-testimonial">
+              <div class="auth-testimonial-stars">★★★★★</div>
+              <p class="auth-testimonial-text">"ShopFlow changed how I shop online. Every product is exactly as described — quality you can feel."</p>
+              <div class="auth-testimonial-author">
+                <div class="auth-testimonial-avatar">JM</div>
+                <div>
+                  <div class="auth-testimonial-name">James M.</div>
+                  <div class="auth-testimonial-role">Verified Customer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="auth-left-stats">
+            <div class="auth-stat"><span class="auth-stat-num">8K+</span><span class="auth-stat-label">Customers</span></div>
+            <div class="auth-stat-div"></div>
+            <div class="auth-stat"><span class="auth-stat-num">500+</span><span class="auth-stat-label">Products</span></div>
+            <div class="auth-stat-div"></div>
+            <div class="auth-stat"><span class="auth-stat-num">4.9★</span><span class="auth-stat-label">Rating</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL — form -->
+      <div class="auth-right">
+        <div class="auth-right-inner">
+          <div class="auth-form-header">
+            <h1 class="auth-form-title">Welcome back</h1>
+            <p class="auth-form-sub">Sign in to your account to continue</p>
+          </div>
+
+          <div class="form-error" id="login-error" style="display:none"></div>
+
+          <form id="login-form" class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">Email address</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input class="auth-input" id="login-email" type="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <div class="auth-label-row">
+                <label class="auth-label">Password</label>
+                <a href="#" class="auth-forgot">Forgot password?</a>
+              </div>
+              <div class="auth-input-wrap">
+                <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input class="auth-input" id="login-password" type="password" placeholder="••••••••" required>
+                <button type="button" class="auth-eye-btn" onclick="togglePassword('login-password', this)" tabindex="-1">
+                  <svg class="eye-icon eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  <svg class="eye-icon eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="auth-submit" type="submit">
+              Sign In
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="auth-divider"><span>or continue with</span></div>
+
+          <!-- <div class="auth-demo-box">
+            <div class="auth-demo-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              Demo credentials
+            </div>
+            <div class="auth-demo-creds">
+              <code>demo@shopflow.com</code>
+              <span>/</span>
+              <code>password123</code>
+            </div>
+          </div> -->
+
+          <p class="auth-switch-text">
+            Don't have an account?
+            <a href="/signup" onclick="event.preventDefault(); navigateTo('signup')">Create one for free</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SIGNUP VIEW ==================== -->
+  <div id="view-signup" class="view">
+    <div class="auth-split">
+
+      <!-- LEFT PANEL -->
+      <div class="auth-left">
+        <div class="auth-left-inner">
+          <button class="auth-back-btn" onclick="navigateTo('home')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Back to store
+          </button>
+          <div class="auth-left-content">
+            <div class="auth-left-logo">Shop<span>Flow</span></div>
+            <h2 class="auth-left-headline">Join&nbsp;<em>thousands</em> of&nbsp;happy shoppers.</h2>
+            <p class="auth-left-sub">Create your account and get access to exclusive deals and your complete order history.</p>
+            <div class="auth-perks">
+              <div class="auth-perk">
+                <div class="auth-perk-icon">✓</div>
+                <div>
+                  <div class="auth-perk-title">Free shipping over $100</div>
+                  <div class="auth-perk-desc">No surprises at checkout</div>
+                </div>
+              </div>
+              <div class="auth-perk">
+                <div class="auth-perk-icon">✓</div>
+                <div>
+                  <div class="auth-perk-title">30-day returns</div>
+                  <div class="auth-perk-desc">No questions asked</div>
+                </div>
+              </div>
+              <div class="auth-perk">
+                <div class="auth-perk-icon">✓</div>
+                <div>
+                  <div class="auth-perk-title">Order tracking</div>
+                  <div class="auth-perk-desc">Know exactly where your items are</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="auth-left-stats">
+            <div class="auth-stat"><span class="auth-stat-num">8K+</span><span class="auth-stat-label">Customers</span></div>
+            <div class="auth-stat-div"></div>
+            <div class="auth-stat"><span class="auth-stat-num">500+</span><span class="auth-stat-label">Products</span></div>
+            <div class="auth-stat-div"></div>
+            <div class="auth-stat"><span class="auth-stat-num">4.9★</span><span class="auth-stat-label">Rating</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL — form -->
+      <div class="auth-right">
+        <div class="auth-right-inner">
+          <div class="auth-form-header">
+            <h1 class="auth-form-title">Create account</h1>
+            <p class="auth-form-sub">Join ShopFlow — it's free and takes 30 seconds</p>
+          </div>
+
+          <div class="form-error" id="reg-error" style="display:none"></div>
+
+          <form id="register-form" class="auth-form">
+            <div class="auth-field">
+              <label class="auth-label">Full name</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input class="auth-input" id="reg-name" type="text" placeholder="Jane Doe" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Email address</label>
+              <div class="auth-input-wrap">
+                <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input class="auth-input" id="reg-email" type="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Password <span style="color:var(--text-muted);font-weight:400;font-size:11px">(min. 6 characters)</span></label>
+              <div class="auth-input-wrap">
+                <svg class="auth-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input class="auth-input" id="reg-password" type="password" placeholder="Create a strong password" minlength="6" required>
+                <button type="button" class="auth-eye-btn" onclick="togglePassword('reg-password', this)" tabindex="-1">
+                  <svg class="eye-icon eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  <svg class="eye-icon eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="auth-submit" type="submit">
+              Create Account
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <p class="auth-terms">
+            By creating an account you agree to our
+            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </p>
+
+          <p class="auth-switch-text">
+            Already have an account?
+            <a href="/login" onclick="event.preventDefault(); navigateTo('login')">Sign in instead</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Shop<span>Flow</span></div>
+        <p class="footer-tagline">Premium products, exceptional experience. We believe the best things in life are worth every penny.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="navigateTo('shop')">All Products</a></li>
+          <li><a href="#" onclick="navigateTo('shop')">Electronics</a></li>
+          <li><a href="#" onclick="navigateTo('shop')">Clothing</a></li>
+          <li><a href="#" onclick="navigateTo('shop')">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="openAuthModal('login')">Sign In</a></li>
+          <li><a href="#" onclick="openAuthModal('register')">Register</a></li>
+          <li><a href="#" onclick="navigateTo('orders')">My Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Info</div>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ShopFlow. All rights reserved.</span>
+      <span>Built with Express.js + MongoDB</span>
+    </div>
+  </div>
+</footer>
+
+<!-- =============================================
+     CART PANEL (SIDEBAR)
+     ============================================= -->
+<div id="cart-overlay"></div>
+<div id="cart-panel">
+  <div class="cart-header">
+    <h2 class="cart-title">Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-summary-row">
+      <span>Subtotal</span>
+      <span id="cart-subtotal">$0.00</span>
+    </div>
+    <div class="cart-summary-row">
+      <span>Shipping</span>
+      <span id="cart-shipping">$9.99</span>
+    </div>
+    <div class="cart-summary-row">
+      <span>Tax (8%)</span>
+      <span id="cart-tax">$0.00</span>
+    </div>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Free shipping on orders over $100</p>
+    <button class="cart-checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- =============================================
+     CHECKOUT MODAL
+     ============================================= -->
+<div id="checkout-modal" class="modal-overlay">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h2 class="modal-title">Checkout</h2>
+      <button class="modal-close" onclick="$('#checkout-modal').classList.remove('open')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-error" id="checkout-error" style="display:none"></div>
+
+      <div id="checkout-order-summary" style="margin-bottom:20px"></div>
+
+      <form id="checkout-form">
+        <h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:16px">Shipping Details</h3>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="co-name" type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Street Address</label>
+          <input class="form-input" id="co-street" type="text" placeholder="123 Main St" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input class="form-input" id="co-city" type="text" placeholder="New York" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <input class="form-input" id="co-state" type="text" placeholder="NY" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ZIP Code</label>
+            <input class="form-input" id="co-zip" type="text" placeholder="10001" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input class="form-input" id="co-country" type="text" placeholder="US" value="US" required>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+        <h3 style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:16px">Payment Method</h3>
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+            <input type="radio" name="payment" value="card" checked>
+            💳 Credit Card
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+            <input type="radio" name="payment" value="paypal">
+            🅿️ PayPal
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px">
+            <input type="radio" name="payment" value="cod">
+            💵 Cash on Delivery
+          </label>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">⚡ This is a demo — no real payment is processed.</p>
+
+        <button class="form-submit" type="submit">Place Order →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
